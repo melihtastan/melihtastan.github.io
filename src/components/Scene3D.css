@@ -1,0 +1,448 @@
+/* ==========================================================================
+   3D Engineering Viewport & Hardware Lab Styles
+   Dark Violet-Obsidian Editorial CAD Aesthetic
+   ========================================================================== */
+
+.hero-3d-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      rgba(124, 92, 255, 0.12) 0%,
+      rgba(124, 92, 255, 0.03) 45%,
+      transparent 72%
+    ),
+    var(--bg-well, #0a0810);
+  border: 1px solid var(--border-subtle, #2b2340);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    inset 0 1px 0 rgba(196, 188, 214, 0.06),
+    0 20px 50px -24px rgba(0, 0, 0, 0.75);
+}
+
+.hero-3d-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 85%);
+  z-index: 0;
+}
+
+.hero-3d-canvas {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.hero-3d-canvas:active {
+  cursor: grabbing;
+}
+
+/* HUD Overlays */
+.scene-hud-top,
+.scene-hud-bottom {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  font-family: var(--font-mono, ui-monospace, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted, #8e83a8);
+}
+
+.scene-hud-top {
+  top: 14px;
+}
+
+.scene-hud-bottom {
+  bottom: 14px;
+}
+
+.scene-hud-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(18, 14, 29, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle, #2b2340);
+  color: var(--ink-body, #c4bcd6);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.scene-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+  flex-shrink: 0;
+}
+
+.scene-hud-readout {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-tag, #a78bfa);
+}
+
+.scene-hud-hint {
+  opacity: 0.85;
+}
+
+.scene-hud-actions {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scene-toggle-btn {
+  pointer-events: auto;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(26, 21, 40, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle, #2b2340);
+  color: var(--ink-body, #c4bcd6);
+  font-family: var(--font-mono, ui-monospace, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+.scene-toggle-btn:hover {
+  border-color: var(--border-strong, #3e335c);
+  color: var(--ink-heading, #f2eff9);
+  background: var(--bg-elevated, #1a1528);
+}
+
+.scene-toggle-btn[aria-pressed='true'] {
+  border-color: var(--accent-primary, #7c5cff);
+  color: var(--accent-tag, #a78bfa);
+  background: rgba(124, 92, 255, 0.14);
+}
+
+.scene-toggle-btn:focus-visible {
+  outline: 2px solid var(--accent-primary, #7c5cff);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Hardware Lab 3D Section
+   ========================================================================== */
+
+.lab3d-section {
+  width: 100%;
+  text-align: left;
+  padding: 4rem 0;
+}
+
+.lab3d-header {
+  margin-bottom: 1.75rem;
+}
+
+.lab3d-kicker {
+  display: inline-block;
+  font-family: var(--font-mono, ui-monospace, 'JetBrains Mono', monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-tag, #a78bfa);
+  margin-bottom: 0.55rem;
+}
+
+.lab3d-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink-heading, #f2eff9);
+}
+
+.lab3d-subtitle {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ink-muted, #8e83a8);
+}
+
+.lab3d-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.lab3d-viewport {
+  position: relative;
+  min-height: 440px;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(124, 92, 255, 0.11) 0%,
+      rgba(124, 92, 255, 0.025) 48%,
+      transparent 75%
+    ),
+    var(--bg-well, #0a0810);
+  border: 1px solid var(--border-subtle, #2b2340);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    inset 0 1px 0 rgba(196, 188, 214, 0.06),
+    0 20px 50px -24px rgba(0, 0, 0, 0.75);
+}
+
+.lab3d-viewport::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 50% 50%, black 35%, transparent 88%);
+  z-index: 0;
+}
+
+.lab3d-panel {
+  background: var(--bg-surface, #120e1d);
+  border: 1px solid var(--border-subtle, #2b2340);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.lab3d-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--bg-well, #0a0810);
+  border: 1px solid var(--border-subtle, #2b2340);
+}
+
+.lab3d-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted, #8e83a8);
+  font-family: var(--font-mono, ui-monospace, 'JetBrains Mono', monospace);
+  font-size: 0.73rem;
+  letter-spacing: 0.02em;
+  padding: 8px 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.lab3d-tab:hover {
+  color: var(--ink-body, #c4bcd6);
+  background: rgba(124, 92, 255, 0.08);
+}
+
+.lab3d-tab[aria-selected='true'] {
+  background: var(--bg-elevated, #1a1528);
+  border-color: var(--border-strong, #3e335c);
+  color: var(--ink-heading, #f2eff9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.lab3d-tab:focus-visible {
+  outline: 2px solid var(--accent-primary, #7c5cff);
+  outline-offset: 1px;
+}
+
+.lab3d-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.lab3d-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.lab3d-model-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink-heading, #f2eff9);
+}
+
+.lab3d-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono, ui-monospace, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  color: var(--accent-tag, #a78bfa);
+  background: rgba(124, 92, 255, 0.12);
+  border: 1px solid rgba(124, 92, 255, 0.3);
+  white-space: nowrap;
+}
+
+.lab3d-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
+.lab3d-status-dot--paused {
+  background: #d4a853;
+}
+
+.lab3d-description {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-body, #c4bcd6);
+}
+
+.lab3d-specs {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle, #2b2340);
+}
+
+.lab3d-spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border-subtle, #2b2340);
+}
+
+.lab3d-spec-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0.15rem;
+}
+
+.lab3d-spec-label {
+  font-family: var(--font-mono, ui-monospace, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted, #8e83a8);
+  flex-shrink: 0;
+}
+
+.lab3d-spec-value {
+  font-size: 0.85rem;
+  color: var(--ink-heading, #f2eff9);
+  text-align: right;
+}
+
+/* Fallback UI when WebGL fails */
+.scene-fallback {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  gap: 0.65rem;
+  color: var(--ink-body, #c4bcd6);
+}
+
+.scene-fallback-badge {
+  font-family: var(--font-mono, ui-monospace, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d4a853;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  background: rgba(212, 168, 83, 0.08);
+}
+
+.scene-fallback-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-heading, #f2eff9);
+}
+
+.scene-fallback-text {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-muted, #8e83a8);
+}
+
+@media (max-width: 900px) {
+  .lab3d-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lab3d-viewport {
+    min-height: 360px;
+  }
+
+  .hero-3d-frame {
+    min-height: 360px;
+  }
+}

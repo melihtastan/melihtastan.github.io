@@ -1,37 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <title>Melih Taştan</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Melih Taştan — Mekatronik, Robotik &amp; Yazılım</title>
+    <meta
+      name="description"
+      content="Melih Taştan — Mekatronik mühendisliği öğrencisi, robotik ve yapay zekâ mezunu. Yazılım, gömülü sistemler, yerel yapay zekâ ve açık kaynak projeler."
+    />
+    <meta name="theme-color" content="#100D18" />
 
-<header>
-  <h1>Melih Taştan</h1>
-  <p id="typing"></p>
-</header>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:url" content="https://melihtastan.github.io/" />
+    <meta property="og:title" content="Melih Taştan — Mekatronik, Robotik &amp; Yazılım" />
+    <meta
+      property="og:description"
+      content="Yazılım, gömülü sistemler, robotik ve yerel yapay zekâ araçlarını bir araya getiren açık kaynak odaklı kişisel portfolyo."
+    />
 
-<section class="about">
-  <h2>Hakkımda</h2>
-  <p>
-    Robotik ve Yapay Zeka öğrencisiyim.  
-    Python, makine öğrenmesi ve robotikle ilgileniyorum.  
-    Şu an kişisel projelerim ve deneylerim üzerine çalışıyorum.
-  </p>
-</section>
+    <!-- Favicon: #100D18 rounded square + #A78BFA M. monogram -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23100D18' stroke='%232B2340' stroke-width='1.5'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='15' font-weight='700' fill='%23A78BFA'%3EM.%3C/text%3E%3C/svg%3E"
+    />
 
-<section class="social">
-  <a href="https://github.com/melihtastan" target="_blank">GitHub</a>
-  <a href="https://www.linkedin.com/in/melih-taştan-57a77b377/" target="_blank">LinkedIn</a>
-  <a href="https://Instagram.com/melihtastn" target="_blank">Instagram</a>
-</section>
-
-<footer>
-  <p>© 2026 melihtastan.me</p>
-</footer>
-
-<script src="script.js"></script>
-</body>
+    <!-- Google Fonts: Space Grotesk (600, 700), Inter (400, 500, 600), JetBrains Mono (400, 500, 600) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
